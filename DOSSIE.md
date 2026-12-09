@@ -100,5 +100,6 @@ Prioridade sugerida: **A** (alta), **M** (média), **B** (baixa). Nenhuma foi ap
 
 ## 7. Histórico
 
+- 2026-12-09 — Acessibilidade e celular (ideia I-177 do registro do sistema de gestão): contraste mínimo de 4,5:1 em todo texto (cores `--accent`, `--text-muted` e o botão "justificativa" escurecidas; 255 avisos zerados), rótulos ligados às listas de filtro, grupo do filtro de imagem com nome, e página sem rolagem lateral em celular de 390 px (filtros, folha da prova e cartão-resposta se ajustam; no celular a prova aparece em 1 coluna, a impressão não muda). Conferido com o axe-core (WCAG 2.1 AA).
 - 2026-10-11 — Esqueleto multi-matéria (dados e imagens separados do código, catálogo de matérias, script de validação e `docs/ESTRUTURA.md`).
 - 2026-10-11 — Primeira análise do repositório; criado este dossiê; embaralhamento das alternativas implementado (PR #1).
