@@ -9,13 +9,13 @@
       --primary: #1e3a8a;
       --primary-light: #3b82f6;
       --primary-dark: #172554;
-      --accent: #0d9488;
+      --accent: #0f766e; /* era #0d9488: texto branco sobre ele tinha contraste 3,74:1 */
       --accent-light: #14b8a6;
       --gold: #d97706;
       --bg: #f8fafc;
       --card-bg: #ffffff;
       --text-main: #0f172a;
-      --text-muted: #64748b;
+      --text-muted: #475569; /* era #64748b: 4,34:1 sobre o cinza claro das etiquetas */
       --border: #e2e8f0;
       --facil: #16a34a;
       --medio: #2563eb;
@@ -258,7 +258,7 @@
       color: white;
     }
     .btn-accent:hover {
-      background: #0f766e;
+      background: #115e59;
     }
 
     .btn-outline {
@@ -356,7 +356,7 @@
       gap: 6px;
     }
 
-    .filter-item label {
+    .filter-item label, .filter-item .rotulo-filtro {
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
@@ -499,7 +499,7 @@
     .btn-toggle-just {
       background: none;
       border: none;
-      color: var(--primary-light);
+      color: #1d4ed8; /* era o azul claro #3b82f6: 3,67:1 sobre branco */
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
@@ -844,6 +844,24 @@
     }
 
     /* PRINT STYLES */
+    /* Celular e tela estreita: nada passa da largura da tela (antes a página ia a 520 px numa tela de 390 px). */
+    @media (max-width: 700px) {
+      header.app-header { padding: 16px; }
+      .serie-selector-bar { padding: 10px 16px; }
+      main.app-main { padding: 0 12px; margin: 16px auto; }
+      .dashboard-bar, .filter-panel { padding: 14px; }
+      .filter-item, .filter-item-img, .filter-item-search { flex: 1 1 100%; min-width: 0; }
+      .filter-item select, .filter-item input { width: 100%; min-width: 0; }
+      .img-filter-btn-group { display: flex; flex-wrap: wrap; width: 100%; }
+      .img-filter-btn { flex: 1 1 auto; }
+      .paper-sheet { padding: 20px 14px; }
+      .exam-header-grid { grid-template-columns: 1fr; }
+      .header-field { border-right: none !important; border-bottom: 1px solid #cbd5e1 !important; overflow-wrap: anywhere; }
+      .editable-field { max-width: 100%; overflow: hidden; vertical-align: bottom; }
+      .exam-body-columns { column-count: 1 !important; }
+      .bubble-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    }
+
     @media print {
       @page {
         size: A4 portrait;
@@ -976,14 +994,14 @@
       <!-- FILTERS -->
       <div class="filter-panel">
         <div class="filter-item">
-          <label>Módulo Curricular</label>
+          <label for="filterModulo">Módulo Curricular</label>
           <select id="filterModulo" onchange="renderQuestions()">
             <!-- Preenchido dinamicamente via JS -->
           </select>
         </div>
 
         <div class="filter-item">
-          <label>Nível de Dificuldade</label>
+          <label for="filterDiff">Nível de Dificuldade</label>
           <select id="filterDiff" onchange="renderQuestions()">
             <option value="todas">Todas as Dificuldades</option>
             <option value="Fácil">Fácil (Conceitual / Básico)</option>
@@ -993,7 +1011,7 @@
         </div>
 
         <div class="filter-item">
-          <label>Status de Seleção</label>
+          <label for="filterStatus">Status de Seleção</label>
           <select id="filterStatus" onchange="renderQuestions()">
             <option value="todos">Todas as Questões</option>
             <option value="selecionadas">Apenas Selecionadas</option>
@@ -1002,8 +1020,8 @@
         </div>
 
         <div class="filter-item filter-item-img">
-          <label>Ilustração / Imagem Vinculada</label>
-          <div class="img-filter-btn-group" id="imgFilterBtnGroup">
+          <span class="rotulo-filtro" id="rotuloFiltroImagem">Ilustração / Imagem Vinculada</span>
+          <div class="img-filter-btn-group" id="imgFilterBtnGroup" role="group" aria-labelledby="rotuloFiltroImagem">
             <button type="button" class="img-filter-btn active" id="btnFilterImgAll" onclick="setImageFilter('todas')" title="Exibir todas as questões">
               🌐 Todas (<span id="countBtnAll">0</span>)
             </button>
@@ -1017,7 +1035,7 @@
         </div>
 
         <div class="filter-item filter-item-search">
-          <label>Busca Textual</label>
+          <label for="filterSearch">Busca Textual</label>
           <input type="text" id="filterSearch" placeholder="Buscar por termo (ex: ligações, óxidos, balanceamento, SNUC, supernova)..." oninput="renderQuestions()">
         </div>
       </div>
@@ -1871,7 +1889,7 @@
               <tr>
                 <td colspan="3" style="text-align: center; font-weight: bold; font-size: 12pt; background-color: #f1f5f9; color: #1e3a8a;">
                   COLÉGIO NOVA JORNADA — ENSINO FUNDAMENTAL II<br>
-                  <span style="font-size: 9.5pt; color: #0d9488; font-weight: 700;">AVALIAÇÃO BIMESTRAL DE CIÊNCIAS NATURAIS — 4º BIMESTRE DE 2026</span>
+                  <span style="font-size: 9.5pt; color: #0f766e; font-weight: 700;">AVALIAÇÃO BIMESTRAL DE CIÊNCIAS NATURAIS — 4º BIMESTRE DE 2026</span>
                 </td>
               </tr>
               <tr>
